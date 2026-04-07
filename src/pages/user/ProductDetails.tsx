@@ -44,20 +44,28 @@ const ProductDetails = () => {
   useGSAP(() => {
     if (!product) return;
 
-    gsap.from(imageRef.current, {
-      duration: 1.2,
+    gsap.fromTo(imageRef.current, {
       opacity: 0,
       scale: 0.9,
-      ease: 'expo.out',
+    }, {
+      opacity: 1,
+      scale: 1,
+      duration: 1.2,
+      ease: 'power2.out',
+      clearProps: 'all',
     });
 
-    gsap.from(contentRef.current?.children || [], {
-      duration: 1,
+    gsap.fromTo(contentRef.current?.children || [], {
       opacity: 0,
       x: 30,
+    }, {
+      opacity: 1,
+      x: 0,
+      duration: 1,
       stagger: 0.1,
-      ease: 'power3.out',
+      ease: 'power2.out',
       delay: 0.2,
+      clearProps: 'all',
     });
   }, { dependencies: [product], scope: container });
 
@@ -68,7 +76,7 @@ const ProductDetails = () => {
   if (!product) return null;
 
   return (
-    <div key={id} className="py-24 bg-zinc-950 min-h-screen" ref={container}>
+    <div key={id} className="py-24 min-h-screen" ref={container}>
       <Container>
         {/* Breadcrumbs */}
         <Link 
@@ -82,18 +90,14 @@ const ProductDetails = () => {
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
           {/* Image Section */}
           <div ref={imageRef} className="relative group">
-            <div className="aspect-square bg-zinc-900 border border-zinc-800 p-4 rounded-sm shadow-2xl relative overflow-hidden">
+            <div className="aspect-square clay-surface p-4 rounded-3xl relative overflow-hidden">
                <img 
                 src={product.image} 
                 alt={product.name} 
-                className="w-full h-full object-cover group-hover:scale-105 transition-all duration-1000" 
+                className="w-full h-full object-cover rounded-2xl group-hover:scale-105 transition-all duration-1000 clay-pressed" 
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f10]/30 to-transparent pointer-events-none" />
             </div>
-            
-            {/* Decals */}
-            <div className="absolute -top-4 -right-4 w-24 h-24 bg-zinc-800 border-8 border-zinc-950 -z-10 rotate-12" />
-            <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-zinc-900 border-8 border-zinc-950 -z-10 -rotate-12 opacity-50" />
           </div>
 
           {/* Content Section */}
@@ -125,18 +129,18 @@ const ProductDetails = () => {
             </div>
 
             {/* Actions */}
-            <div className="flex flex-wrap items-center gap-6 pt-10 border-t border-zinc-900">
-              <div className="flex items-center bg-zinc-900 border border-zinc-800 rounded-sm overflow-hidden">
+            <div className="flex flex-wrap items-center gap-6 pt-10 border-t border-[#18181a]">
+              <div className="flex items-center clay-surface rounded-full overflow-hidden p-1">
                 <button 
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="p-4 hover:bg-zinc-800 text-zinc-400 transition-colors"
+                  className="p-3 hover:bg-[#18181a] rounded-full text-zinc-400 transition-colors"
                 >
                   <Minus size={18} />
                 </button>
                 <div className="w-12 text-center text-white font-black text-lg">{quantity}</div>
                 <button 
                   onClick={() => setQuantity(quantity + 1)}
-                  className="p-4 hover:bg-zinc-800 text-zinc-400 transition-colors"
+                  className="p-3 hover:bg-[#18181a] rounded-full text-zinc-400 transition-colors"
                 >
                   <Plus size={18} />
                 </button>
@@ -152,7 +156,7 @@ const ProductDetails = () => {
             </div>
 
             {/* Value Props */}
-            <div className="flex flex-col md:flex-row gap-8 mt-16 pt-10 border-t border-zinc-900/50">
+            <div className="flex flex-col md:flex-row gap-8 mt-16 pt-10 border-t border-[#18181a]">
               <div className="flex items-center gap-4">
                 <ShieldCheck className="text-zinc-600 w-8 h-8" />
                 <span className="text-[10px] text-zinc-500 font-black uppercase tracking-widest leading-none">Termite Proof<br/>Guarantee</span>
@@ -171,7 +175,7 @@ const ProductDetails = () => {
 
         {/* Related Products */}
         {relatedProducts.length > 0 && (
-          <div className="mt-48 pt-24 border-t border-zinc-900">
+          <div className="mt-32 pt-24 border-t border-[#18181a]">
              <div className="flex justify-between items-end mb-16">
                 <div>
                   <h2 className="text-4xl font-black uppercase tracking-tighter text-white mb-2">Related Products</h2>

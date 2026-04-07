@@ -45,7 +45,7 @@ export const products: Product[] = [
     name: 'Executive Storage Cabinet',
     price: 18500,
     category: 'Office Storage',
-    image: 'https://images.unsplash.com/photo-1544070078-a212399997ad?q=80&w=800&auto=format', // Cabinet like photo
+    image: 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?q=80&w=800&auto=format', // Cabinet like photo
     description: 'The ultimate organization tool for modern offices. Fire-resistant steel construction with heavy-duty drawers and anti-tilt mechanism.',
     specs: [
       { label: 'Grade', value: 'Industrial Grade CRC' },
@@ -59,7 +59,7 @@ export const products: Product[] = [
     name: 'Modern 3-Door Wardrobe',
     price: 38000,
     category: 'Almirahs',
-    image: 'https://images.unsplash.com/photo-1594488651083-023b93df6d4d?q=80&w=800&auto=format',
+    image: 'https://images.unsplash.com/photo-1505693314120-0d443867891c?q=80&w=800&auto=format',
     description: 'Spacious and elegant 3-door wardrobe with a built-in dressing mirror. Perfect for large bedrooms seeking a contemporary steel-blue aesthetic.',
     specs: [
       { label: 'Mirror', value: 'Integrated Saint-Gobain' },
@@ -84,20 +84,4 @@ export const products: Product[] = [
   },
 ];
 
-export const testimonials = [
-  {
-    name: 'Aman Verma',
-    company: 'Homeowner',
-    text: 'The Royal Almirah from Raut Steel is the best investment for my new home. It looks incredibly stylish and the build quality is far superior to wooden wardrobes.',
-  },
-  {
-    name: 'Dr. Priya Mehta',
-    company: 'LifeCare Clinic',
-    text: 'We equipped our storage room with their office cabinets. The fire-resistant coating gives us peace of mind for our critical patient records.',
-  },
-  {
-    name: 'Suresh Iyer',
-    company: 'Hostel Manager',
-    text: 'Ordered 50 steel beds for our university hostel. The durability is unmatched. Not a single squeak or rust spot after 3 years of heavy use.',
-  },
-];
+

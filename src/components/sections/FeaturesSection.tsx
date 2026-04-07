@@ -35,21 +35,25 @@ export const FeaturesSection = () => {
   const container = useRef<HTMLElement>(null);
 
   useGSAP(() => {
-    gsap.from('.feature-item', {
+    gsap.fromTo('.feature-item', {
+      y: 20,
+      opacity: 0,
+    }, {
       scrollTrigger: {
         trigger: container.current,
-        start: 'top 75%',
+        start: 'top 85%',
       },
-      y: 30,
-      opacity: 0,
-      stagger: 0.2,
+      y: 0,
+      opacity: 1,
+      stagger: 0.15,
       duration: 1,
-      ease: 'power3.out',
+      ease: 'power2.out',
+      clearProps: 'all',
     });
   }, { scope: container });
 
   return (
-    <section ref={container} className="bg-zinc-950 py-24 border-b border-zinc-900">
+    <section ref={container} className="py-24">
       <Container>
         <div className="grid lg:grid-cols-2 gap-20 items-center">
           <SectionTitle 
@@ -62,12 +66,12 @@ export const FeaturesSection = () => {
           
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-16">
             {features.map((feature, idx) => (
-              <div key={idx} className="feature-item flex flex-col gap-5">
-                <div className="w-16 h-16 bg-zinc-900/50 border border-zinc-800 rounded-sm flex items-center justify-center group-hover:bg-zinc-100 group-hover:text-zinc-900 transition-all duration-500">
+              <div key={idx} className="feature-item flex flex-col gap-5 group">
+                <div className="w-16 h-16 clay-surface rounded-2xl flex items-center justify-center group-hover:-translate-y-2 transition-transform duration-500">
                   {feature.icon}
                 </div>
                 <h3 className="text-lg font-black uppercase tracking-tight text-white">{feature.title}</h3>
-                <p className="text-zinc-500 text-sm leading-relaxed">{feature.description}</p>
+                <p className="text-zinc-400 text-sm leading-relaxed">{feature.description}</p>
               </div>
             ))}
           </div>

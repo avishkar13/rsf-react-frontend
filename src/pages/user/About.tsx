@@ -11,21 +11,25 @@ const About = () => {
   const container = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    gsap.from('.about-section', {
+    gsap.fromTo('.about-section', {
+      y: 30,
+      opacity: 0,
+    }, {
       scrollTrigger: {
         trigger: container.current,
         start: 'top 80%',
       },
-      y: 40,
-      opacity: 0,
+      y: 0,
+      opacity: 1,
       stagger: 0.2,
-      duration: 1,
-      ease: 'power3.out',
+      duration: 1.2,
+      ease: 'power2.out',
+      clearProps: 'all',
     });
   }, { scope: container });
 
   return (
-    <div className="py-24 bg-zinc-950 min-h-screen" ref={container}>
+    <div className="py-24 min-h-screen" ref={container}>
       <Container>
         <SectionTitle
           title="Master"
@@ -37,14 +41,13 @@ const About = () => {
         {/* Story Section */}
         <div className="about-section mt-16 grid lg:grid-cols-2 gap-20 items-center">
           <div className="relative">
-             <div className="aspect-[16/10] bg-zinc-900 border border-zinc-800 rounded-sm overflow-hidden relative z-10 shadow-2xl">
+             <div className="aspect-[16/10] clay-surface p-4 rounded-3xl relative z-10 shadow-2xl">
                 <img 
-                  src="https://images.unsplash.com/photo-1594488651083-023b93df6d4d?q=80&w=1200&auto=format" 
+                  src="https://img.freepik.com/premium-photo/carpenter-man-furniture-artisan-handcrafted-making-woodwork-wood-workshop_43300-4229.jpg?semt=ais_hybrid&w=740&q=80" 
                   alt="Furniture Workshop" 
-                  className="w-full h-full object-cover opacity-80" 
+                  className="w-full h-full object-cover rounded-2xl clay-pressed opacity-90" 
                 />
              </div>
-             <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-zinc-800 -z-0 rotate-12" />
           </div>
           
           <div className="space-y-8">
@@ -61,7 +64,7 @@ const About = () => {
         </div>
 
         {/* Stats Grid */}
-        <div className="about-section mt-48 py-24 border-y border-zinc-900 grid grid-cols-2 lg:grid-cols-4 gap-12 text-center">
+        <div className="about-section mt-48 py-24 border-y border-[#18181a] grid grid-cols-2 lg:grid-cols-4 gap-12 text-center">
            <div>
               <p className="text-5xl font-black text-white uppercase tracking-tighter mb-2">35+</p>
               <p className="text-zinc-600 text-xs font-bold uppercase tracking-widest leading-relaxed">Years of Trust &<br/>Reliability</p>
@@ -87,10 +90,10 @@ const About = () => {
               { title: 'Precision Design', text: 'Utilizing computer-controlled cutting and bending for perfect alignment of drawers, doors, and locks.' },
               { title: 'Total Security', text: 'Integrating multi-point locking systems and fire-resistant coatings to protect your most valuable assets.' },
             ].map((v, i) => (
-              <div key={i} className="flex flex-col gap-6 p-10 bg-zinc-900 border border-zinc-900 rounded-sm hover:border-zinc-800 transition-colors">
-                <div className="w-12 h-1 bg-zinc-600" />
+              <div key={i} className="flex flex-col gap-6 p-10 clay-surface rounded-3xl hover:-translate-y-2 transition-transform duration-500">
+                <div className="w-12 h-2 bg-[#3a4a5a] rounded-full shadow-lg" />
                 <h4 className="text-2xl font-black uppercase tracking-tight text-white">{v.title}</h4>
-                <p className="text-zinc-500 font-medium leading-relaxed">{v.text}</p>
+                <p className="text-zinc-400 font-medium leading-relaxed">{v.text}</p>
               </div>
             ))}
         </div>

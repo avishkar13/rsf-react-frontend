@@ -25,17 +25,21 @@ const Products = () => {
   });
 
   useGSAP(() => {
-    gsap.from('.product-grid-item', {
-      duration: 0.8,
+    gsap.fromTo('.product-grid-item', {
       opacity: 0,
       y: 30,
+    }, {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
       stagger: 0.1,
-      ease: 'power3.out',
+      ease: 'power2.out',
+      clearProps: 'all',
     });
   }, { dependencies: [selectedCategory, searchQuery], scope: container });
 
   return (
-    <div className="py-16 md:py-24 bg-zinc-950 min-h-screen">
+    <div className="py-16 md:py-24 min-h-screen">
       <Container>
         <SectionTitle
           title="Premium"
@@ -48,15 +52,15 @@ const Products = () => {
           {/* Sidebar */}
           <aside className="w-full space-y-10 order-2 lg:order-1">
             {/* Search */}
-            <div className="space-y-4">
+            <div className="clay-surface p-6 rounded-3xl space-y-4">
               <h4 className="text-white font-black uppercase tracking-widest text-xs flex items-center gap-2">
-                <Search size={14} className="text-zinc-600" /> Search
+                <Search size={14} className="text-[#a1b2c3]" /> Search
               </h4>
               <div className="relative">
                 <input
                   type="text"
                   placeholder="Ex: Royal Almirah"
-                  className="w-full bg-zinc-900 border border-zinc-800 text-zinc-100 px-4 py-3 rounded-sm text-sm focus:outline-none focus:ring-1 focus:ring-zinc-500 transition-all"
+                  className="w-full clay-pressed text-zinc-100 px-5 py-3.5 rounded-full text-sm focus:outline-none focus:ring-1 focus:ring-[#3a4a5a] transition-all"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
@@ -64,19 +68,19 @@ const Products = () => {
             </div>
 
             {/* Filter Categories */}
-            <div className="space-y-4">
+            <div className="clay-surface p-6 rounded-3xl space-y-4">
               <h4 className="text-white font-black uppercase tracking-widest text-xs flex items-center gap-2">
-                <Filter size={14} className="text-zinc-600" /> Categories
+                <Filter size={14} className="text-[#a1b2c3]" /> Categories
               </h4>
-              <div className="flex flex-wrap lg:flex-col gap-2">
+              <div className="flex flex-wrap lg:flex-col gap-3">
                 {CATEGORIES.map((cat) => (
                   <button
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`flex items-center justify-between px-4 py-3 text-xs font-black uppercase tracking-widest rounded-sm transition-all text-left ${
+                    className={`flex items-center justify-between px-5 py-3.5 text-xs font-black uppercase tracking-widest rounded-full transition-all text-left ${
                       selectedCategory === cat 
-                        ? 'bg-zinc-100 text-zinc-950 border-zinc-100' 
-                        : 'bg-zinc-900 text-zinc-500 border border-zinc-800 hover:border-zinc-500'
+                        ? 'bg-[#3a4a5a] text-white shadow-lg' 
+                        : 'clay-btn text-[#a1b2c3] hover:text-white'
                     }`}
                   >
                     {cat}
@@ -87,9 +91,9 @@ const Products = () => {
             </div>
 
             {/* Quality Standard Info Card */}
-            <div className="bg-zinc-900 border border-zinc-800 p-6 rounded-sm">
+            <div className="clay-surface p-6 rounded-3xl">
                 <h5 className="text-white font-black uppercase tracking-tighter text-sm mb-3">Anti-Rust Warranty</h5>
-                <p className="text-zinc-500 text-xs leading-relaxed font-medium">
+                <p className="text-zinc-400 text-xs leading-relaxed font-medium">
                   Every product comes with our signature 15-year warranty against corrosion and structural failure.
                 </p>
             </div>
@@ -97,12 +101,12 @@ const Products = () => {
 
           {/* Product Grid */}
           <div className="flex-grow order-1 lg:order-2 w-full">
-            <div className="mb-8 flex justify-between items-center bg-zinc-900/50 border border-zinc-900 py-4 px-6 rounded-sm">
-              <p className="text-zinc-500 text-xs font-bold uppercase tracking-widest">
+            <div className="mb-8 flex justify-between items-center clay-surface py-5 px-8 rounded-full">
+              <p className="text-zinc-400 text-xs font-bold uppercase tracking-widest">
                 Showing {filteredProducts.length} <span className="text-white">Results</span>
               </p>
               <div className="flex gap-4">
-                <select className="bg-transparent border-none text-zinc-400 text-xs font-black uppercase tracking-widest focus:ring-0 cursor-pointer hover:text-white transition-colors">
+                <select className="bg-transparent border-none text-[#a1b2c3] text-xs font-black uppercase tracking-widest focus:ring-0 cursor-pointer hover:text-white transition-colors">
                   <option>Sort By: Newest</option>
                   <option>Sort By: Price Low</option>
                   <option>Sort By: Price High</option>
@@ -111,7 +115,7 @@ const Products = () => {
             </div>
 
             {filteredProducts.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-8">
                 {filteredProducts.map((product) => (
                   <div key={product.id} className="product-grid-item">
                     <ProductCard product={product} />
@@ -119,12 +123,12 @@ const Products = () => {
                 ))}
               </div>
             ) : (
-              <div className="min-h-[400px] flex flex-col items-center justify-center border-2 border-dashed border-zinc-900 rounded-sm p-12 text-center gap-6">
-                <div className="w-16 h-16 bg-zinc-900 border border-zinc-800 rounded-sm flex items-center justify-center mb-2">
-                   <Search className="text-zinc-700 w-8 h-8" />
+              <div className="min-h-[400px] flex flex-col items-center justify-center clay-pressed rounded-3xl p-12 text-center gap-6">
+                <div className="w-16 h-16 clay-surface rounded-full flex items-center justify-center mb-2">
+                   <Search className="text-[#a1b2c3] w-8 h-8" />
                 </div>
                 <h3 className="text-2xl font-black uppercase tracking-tight text-white">No Furniture Found</h3>
-                <p className="text-zinc-600 max-w-xs font-medium tracking-tight">
+                <p className="text-zinc-400 max-w-xs font-medium tracking-tight">
                    Try adjusting your filters or search query to find the perfect furniture for your space.
                 </p>
                 <Button variant="outline" onClick={() => { setSelectedCategory('All'); setSearchQuery(''); }} className="mt-4 uppercase">

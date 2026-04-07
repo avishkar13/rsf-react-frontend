@@ -21,15 +21,15 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             {label}
           </label>
         )}
-        <input
-          ref={ref}
-          id={id || name}
-          name={name}
-          className={cn(
-            'bg-zinc-900 border-zinc-700 text-zinc-100 px-4 py-2.5 rounded-sm focus:outline-none focus:ring-1 focus:ring-zinc-500 focus:border-zinc-500 transition-all duration-300 placeholder:text-zinc-600',
-            error && 'border-red-500 focus:ring-red-500 focus:border-red-500',
-            className
-          )}
+          <input
+            ref={ref}
+            id={id || name}
+            name={name}
+            className={cn(
+              'clay-pressed text-zinc-100 px-6 py-3.5 rounded-full focus:outline-none focus:ring-1 focus:ring-[#3a4a5a] transition-all duration-300 placeholder:text-zinc-600',
+              error && 'ring-1 ring-red-500/50 focus:ring-red-500',
+              className
+            )}
           {...props}
         />
         {error && <span className="text-xs text-red-500 mt-1">{error}</span>}

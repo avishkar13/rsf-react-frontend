@@ -8,22 +8,22 @@ import { Button } from '../../components/ui/Button';
  */
 const NotFound = () => {
   return (
-    <div className="py-24 bg-zinc-950 min-h-screen flex items-center justify-center">
+    <div className="py-24 min-h-screen flex items-center justify-center">
       <Container className="max-w-2xl text-center">
-        <div className="w-24 h-24 bg-zinc-900 border border-zinc-800 rounded-sm flex items-center justify-center mx-auto mb-12 rotate-[-45deg] scale-110">
-           <AlertTriangle className="text-zinc-700 w-12 h-12 rotate-45" />
+        <div className="w-24 h-24 clay-surface rounded-full flex items-center justify-center mx-auto mb-12 scale-110 shadow-lg">
+           <AlertTriangle className="text-[#a1b2c3] w-12 h-12" />
         </div>
 
-        <h1 className="text-8xl md:text-9xl font-black uppercase tracking-tighter text-zinc-900 leading-none mb-8">
+        <h1 className="text-8xl md:text-9xl font-black uppercase tracking-tighter text-[#18181a] leading-none mb-8 drop-shadow-sm">
           404
         </h1>
         
         <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-white mb-6">
-          System <span className="text-zinc-700">Error.</span>
+          System <span className="text-[#a1b2c3]">Error.</span>
         </h2>
         
-        <p className="text-zinc-500 text-lg font-medium tracking-tight max-w-md mx-auto leading-relaxed mb-12">
-          The requested metallurgical specification or page does not exist in our distribution database.
+        <p className="text-zinc-400 text-lg font-medium tracking-tight max-w-md mx-auto leading-relaxed mb-12">
+          The requested product or page does not exist in our distribution database.
         </p>
 
         <div className="flex flex-col md:flex-row items-center justify-center gap-8">

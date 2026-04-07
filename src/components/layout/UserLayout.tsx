@@ -7,9 +7,9 @@ import { Footer } from './Footer';
  */
 export const UserLayout = () => {
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 selection:bg-zinc-100 selection:text-zinc-900">
+    <div className="min-h-screen text-zinc-100 flex flex-col">
       <Navbar />
-      <main className="pt-20">
+      <main className="flex-grow pt-8">
         <Outlet />
       </main>
       <Footer />

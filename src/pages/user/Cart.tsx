@@ -25,12 +25,16 @@ const Cart = () => {
   const container = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    gsap.from('.cart-item', {
-      duration: 0.8,
+    gsap.fromTo('.cart-item', {
       opacity: 0,
       y: 20,
+    }, {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
       stagger: 0.1,
-      ease: 'power3.out',
+      ease: 'power2.out',
+      clearProps: 'all',
     });
   }, { dependencies: [items.length], scope: container });
 
@@ -38,12 +42,12 @@ const Cart = () => {
   const itemCount = getItemCount();
 
   return (
-    <div className="py-24 bg-zinc-950 min-h-screen" ref={container}>
+    <div className="py-24 min-h-screen" ref={container}>
       <Container>
         <SectionTitle
           title="Shopping"
           highlight="Cart"
-          subtitle="Review your selected metallurgical solutions before proceeding to secure checkout."
+          subtitle="Review your selected furniture before proceeding to secure checkout."
           align="left"
         />
 
@@ -54,13 +58,13 @@ const Cart = () => {
               {items.map((item) => (
                 <div 
                   key={item.id} 
-                  className="cart-item group relative bg-zinc-900 border border-zinc-900 rounded-sm p-6 flex flex-col md:flex-row items-center gap-8 transition-all hover:border-zinc-800"
+                  className="cart-item group relative clay-surface rounded-3xl p-6 flex flex-col md:flex-row items-center gap-8 transition-all hover:-translate-y-1"
                 >
-                  <div className="w-24 h-24 bg-zinc-950 border border-zinc-800 rounded-sm overflow-hidden shrink-0">
+                  <div className="w-24 h-24 clay-pressed rounded-2xl overflow-hidden shrink-0">
                     <img 
                       src={item.image} 
                       alt={item.name} 
-                      className="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" 
+                      className="w-full h-full object-cover group-hover:scale-110 transition-all duration-700" 
                     />
                   </div>
 
@@ -72,22 +76,22 @@ const Cart = () => {
                        {item.name}
                     </h3>
                     <div className="flex items-center justify-center md:justify-start gap-4">
-                       <span className="text-zinc-500 text-sm font-medium">₹{item.price.toLocaleString()} / MT</span>
-                       <span className="text-zinc-700 text-xs font-bold uppercase tracking-widest">Weight: {item.specs.find(s => s.label === 'Diameter' || s.label === 'Thickness')?.value || 'N/A'}</span>
+                       <span className="text-zinc-500 text-sm font-medium">₹{item.price.toLocaleString()}</span>
+                       <span className="text-[#a1b2c3] text-xs font-bold uppercase tracking-widest">{item.specs[0]?.value || 'Standard'}</span>
                     </div>
                   </div>
 
-                  <div className="flex items-center bg-zinc-950 border border-zinc-800 rounded-sm overflow-hidden scale-90">
+                  <div className="flex items-center clay-surface rounded-full overflow-hidden p-1 scale-90">
                     <button 
                       onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                      className="p-3 hover:bg-zinc-900 text-zinc-500 transition-colors"
+                      className="p-3 hover:bg-[#18181a] rounded-full text-[#a1b2c3] transition-colors"
                     >
                       <Minus size={16} />
                     </button>
                     <div className="w-10 text-center text-white font-black text-sm">{item.quantity}</div>
                     <button 
                       onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                      className="p-3 hover:bg-zinc-900 text-zinc-500 transition-colors"
+                      className="p-3 hover:bg-[#18181a] rounded-full text-[#a1b2c3] transition-colors"
                     >
                       <Plus size={16} />
                     </button>
@@ -120,7 +124,7 @@ const Cart = () => {
 
             {/* Summary Panel */}
             <aside className="sticky top-32 space-y-8">
-              <div className="bg-zinc-900 border border-zinc-800 p-8 rounded-sm shadow-2xl">
+              <div className="clay-surface p-8 rounded-3xl shadow-2xl">
                 <h4 className="text-white font-black uppercase tracking-widest text-xs mb-8">Order Summary</h4>
                 <div className="space-y-6 pb-8 border-b border-zinc-800">
                   <div className="flex justify-between items-center">
@@ -152,22 +156,22 @@ const Cart = () => {
                 </Link>
               </div>
 
-              <div className="bg-zinc-950/50 border border-zinc-900 p-6 rounded-sm">
+              <div className="clay-pressed p-6 rounded-3xl">
                 <p className="text-zinc-600 text-[10px] font-black uppercase tracking-[0.2em] mb-3">Bulk Pricing Notice</p>
                 <p className="text-zinc-600 text-xs font-medium leading-relaxed italic">
-                  For orders exceeding 10 Metric Tons, please contact our wholesale department for custom metallurgical quotes.
+                  For orders exceeding 10 items, please contact our wholesale department for custom quotes.
                 </p>
               </div>
             </aside>
           </div>
         ) : (
-          <div className="mt-24 min-h-[500px] flex flex-col items-center justify-center border-2 border-dashed border-zinc-900 rounded-sm p-12 text-center bg-zinc-900/30">
-            <div className="w-20 h-20 bg-zinc-900 border border-zinc-800 rounded-sm flex items-center justify-center mb-8 rotate-12">
-               <ShoppingBag className="text-zinc-700 w-10 h-10 -rotate-12" />
+          <div className="mt-24 min-h-[500px] flex flex-col items-center justify-center clay-pressed rounded-3xl p-12 text-center">
+            <div className="w-20 h-20 clay-surface rounded-full flex items-center justify-center mb-8 rotate-12">
+               <ShoppingBag className="text-[#a1b2c3] w-10 h-10 -rotate-12" />
             </div>
             <h3 className="text-4xl font-black uppercase tracking-tighter text-white mb-6">Your Cart Is Empty</h3>
             <p className="text-zinc-500 max-w-sm font-medium tracking-tight text-lg mb-10 leading-relaxed">
-               It looks like you haven't added any products to your metallurgical inventory yet.
+               It looks like you haven't added any products to your home inventory yet.
             </p>
             <Link to="/products">
               <Button size="lg" className="px-12 uppercase tracking-tighter font-black">

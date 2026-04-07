@@ -14,30 +14,34 @@ export const FeaturedProductsSection = () => {
   const featured = products.slice(0, 4);
 
   useGSAP(() => {
-    gsap.from('.product-card', {
+    gsap.fromTo('.product-card', {
+      y: 30,
+      opacity: 0,
+    }, {
       scrollTrigger: {
         trigger: container.current,
         start: 'top 80%',
       },
-      y: 50,
-      opacity: 0,
-      stagger: 0.2,
-      duration: 1.2,
-      ease: 'expo.out',
+      y: 0,
+      opacity: 1,
+      stagger: 0.15,
+      duration: 1,
+      ease: 'power2.out',
+      clearProps: 'all',
     });
   }, { scope: container });
 
   return (
-    <section ref={container} className="bg-zinc-950 py-24 border-b border-zinc-900 overflow-hidden">
+    <section ref={container} className="py-24 overflow-hidden">
       <Container>
         <SectionTitle
           title="Featured"
-          highlight="Products"
-          subtitle="Discover our most sought-after metallurgical solutions engineered for high-performance structural integrity."
+          highlight="Designs"
+          subtitle="Discover our most sought-after furniture models engineered for elegance and uncompromised security."
           align="center"
         />
 
-        <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="mt-10 md:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-8">
           {featured.map((product) => (
             <div key={product.id} className="product-card">
               <ProductCard product={product} />

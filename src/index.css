@@ -1,11 +1,40 @@
 @import "tailwindcss";
 
+/* ---------------- THEME ---------------- */
+
 @theme {
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Base Colors - Light Theme */
+  --bg-primary: #ece8e8;
+  --bg-secondary: #d1d4d6;
+  --bg-elevated: #f4f1f2;
+
+  /* Accent */
+  --accent: #3b82f6;
+
+  /* Text - Light Theme */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+
+  /* Color Inversion for Component Hardcodes */
+  --color-white: #060a12; /* Distinct dark charcoal for headers */
+  --color-zinc-100: #0f172a;
+  --color-zinc-200: #1e293b;
+  --color-zinc-300: #334155;
+  --color-zinc-400: #3f4e63; /* Robust dark gray for readable paragraphs */
+  --color-zinc-500: #51627c; /* Support text */
+  --color-zinc-600: #71849e; /* Dimmed large text like 'FORGED' */
+  --color-zinc-700: #93a6c2;
+  --color-zinc-800: #e2e8f0;
+  --color-zinc-900: #f1f5f9;
+  --color-zinc-950: #ffffff;
 }
 
+/* ---------------- GLOBAL ---------------- */
+
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html {
@@ -16,23 +45,136 @@ html {
 body {
   margin: 0;
   padding: 0;
+  font-family: var(--font-sans);
+  background: radial-gradient(circle at 20% 20%, #ece8e8, #c1c4c7 60%);
+  color: var(--text-primary);
+
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #0b0d11; /* Deep Industrial Slate */
-  color: #f4f4f5;
 }
 
+/* Selection */
 ::selection {
-  background-color: #f4f4f5;
-  color: #18181b;
+  background-color: var(--accent);
+  color: #ffffff;
 }
 
-/* Custom transition for industrial cards */
-.industrial-card {
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+/* ---------------- CLAY SYSTEM - LIGHT ---------------- */
+
+/* Base Surface */
+.clay {
+  background: linear-gradient(145deg, #f0eded, #d4d7da);
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
 }
 
-/* GSAP ScrollTrigger padding */
-.gsap-marker-start, .gsap-marker-end, .gsap-marker-scroller-start, .gsap-marker-scroller-end {
+/* Elevated Surface (cards, hero blocks) */
+.clay-surface {
+  background: linear-gradient(145deg, #f2eff0, #d9dcde);
+  border-radius: 1.5rem;
+
+  box-shadow:
+    8px 8px 20px rgba(140, 145, 150, 0.4),
+    -6px -6px 16px rgba(255, 255, 255, 0.9),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.6);
+
+  border: 1px solid rgba(255, 255, 255, 0.5);
+
+  transition: all 0.3s ease;
+}
+
+.clay-surface:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    12px 12px 28px rgba(140, 145, 150, 0.5),
+    -8px -8px 20px rgba(255, 255, 255, 1),
+    inset 1px 1px 3px rgba(255, 255, 255, 0.7);
+}
+
+/* Pressed Surface (inputs, inner panels) */
+.clay-pressed {
+  background: linear-gradient(145deg, #cfd2d5, #ebe8e8);
+  border-radius: 1rem;
+
+  box-shadow:
+    inset 5px 5px 12px rgba(140, 145, 150, 0.5),
+    inset -5px -5px 12px rgba(255, 255, 255, 0.9);
+
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Buttons */
+.clay-btn {
+  background: linear-gradient(145deg, #f6f3f4, #dadee0);
+  border-radius: 999px;
+
+  box-shadow:
+    5px 5px 12px rgba(140, 145, 150, 0.4),
+    -4px -4px 10px rgba(255, 255, 255, 0.9);
+
+  border: 1px solid rgba(255, 255, 255, 0.6);
+
+  transition: all 0.2s ease;
+}
+
+.clay-btn:hover {
+  transform: translateY(-2px);
+}
+
+.clay-btn:active {
+  transform: translateY(1px) scale(0.97);
+
+  box-shadow:
+    inset 4px 4px 8px rgba(140, 145, 150, 0.5),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.8);
+}
+
+/* ---------------- DEPTH HELPERS ---------------- */
+
+/* Section container */
+.clay-section {
+  background: var(--bg-secondary);
+  border-radius: 2rem;
+  padding: 2rem;
+
+  box-shadow:
+    inset 2px 2px 6px rgba(140, 145, 150, 0.4),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.8);
+}
+
+/* Subtle glow accents */
+.glow-blue {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: rgba(59, 130, 246, 0.15);
+  filter: blur(120px);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.glow-gray {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: rgba(156, 163, 175, 0.1);
+  filter: blur(120px);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+/* ---------------- TYPOGRAPHY ---------------- */
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+/* ---------------- GSAP DEBUG REMOVE ---------------- */
+
+.gsap-marker-start,
+.gsap-marker-end,
+.gsap-marker-scroller-start,
+.gsap-marker-scroller-end {
   display: none !important;
 }

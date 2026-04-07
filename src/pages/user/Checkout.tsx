@@ -56,7 +56,7 @@ const Checkout = () => {
   }
 
   return (
-    <div className="py-24 bg-zinc-950 min-h-screen">
+    <div className="py-24 min-h-screen">
       <Container>
         <Link 
           to="/cart" 
@@ -68,7 +68,7 @@ const Checkout = () => {
         <SectionTitle
           title="Secure"
           highlight="Checkout"
-          subtitle="Complete your metallurgical order by providing specialized delivery information."
+          subtitle="Complete your furniture order by providing specialized delivery information."
           align="left"
         />
 
@@ -131,17 +131,17 @@ const Checkout = () => {
               </h3>
               
               <div className="space-y-4">
-                 <div className="p-4 bg-zinc-900 border border-zinc-100/10 rounded-sm flex items-center gap-4 group cursor-pointer hover:border-zinc-100/30 transition-all">
-                    <div className="w-5 h-5 rounded-full border-4 border-zinc-100 flex-shrink-0" />
+                 <div className="p-4 clay-surface border border-zinc-100/10 rounded-2xl flex items-center gap-4 group cursor-pointer hover:-translate-y-1 transition-all shadow-md">
+                    <div className="w-5 h-5 rounded-full border-4 border-[#3a4a5a] bg-zinc-100 flex-shrink-0" />
                     <div>
-                      <p className="text-sm font-black uppercase tracking-widest text-white">Bank Transfer / NEFT</p>
+                      <p className="text-sm font-black uppercase tracking-widest text-[#a1b2c3]">Bank Transfer / NEFT</p>
                       <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">Recommended for bulk orders</p>
                     </div>
                  </div>
                  
-                 <div className="p-4 bg-zinc-900 border border-zinc-900 rounded-sm flex items-center gap-4 opacity-40 cursor-not-allowed">
-                    <div className="w-5 h-5 rounded-full border border-zinc-800 flex-shrink-0" />
-                    <p className="text-sm font-black uppercase tracking-widest text-zinc-600">Credit / Debit Card (Offline Only)</p>
+                 <div className="p-4 clay-pressed rounded-2xl flex items-center gap-4 opacity-70 cursor-not-allowed">
+                    <div className="w-5 h-5 rounded-full border border-[#3a4a5a] flex-shrink-0" />
+                    <p className="text-sm font-black uppercase tracking-widest text-zinc-500">Credit / Debit Card (Offline Only)</p>
                  </div>
               </div>
             </div>
@@ -158,17 +158,17 @@ const Checkout = () => {
 
           {/* Sidebar Summary */}
           <aside className="sticky top-32 space-y-8">
-            <div className="bg-zinc-900 border border-zinc-800 p-8 rounded-sm">
+            <div className="clay-surface p-8 rounded-3xl shadow-lg">
                 <h4 className="text-white font-black uppercase tracking-widest text-xs mb-8">Order Contents</h4>
                 <div className="space-y-6 max-h-[300px] overflow-y-auto pr-4 custom-scrollbar mb-8">
                   {items.map((item) => (
                     <div key={item.id} className="flex gap-4 items-center">
-                       <div className="w-12 h-12 bg-zinc-950 border border-zinc-800 shrink-0 rounded-sm overflow-hidden">
-                          <img src={item.image} className="w-full h-full object-cover grayscale opacity-50" />
+                       <div className="w-12 h-12 clay-pressed shrink-0 rounded-2xl overflow-hidden p-1 bg-zinc-900/50">
+                          <img src={item.image} className="w-full h-full object-cover rounded-xl" />
                        </div>
                        <div className="flex-grow">
                           <p className="text-white text-xs font-black uppercase tracking-tight line-clamp-1">{item.name}</p>
-                          <p className="text-zinc-600 text-[10px] font-bold">Qty: {item.quantity} MT</p>
+                          <p className="text-[#a1b2c3] text-[10px] font-bold">Qty: {item.quantity}</p>
                        </div>
                        <p className="text-white text-xs font-black">₹{(item.price * item.quantity).toLocaleString()}</p>
                     </div>
@@ -192,11 +192,11 @@ const Checkout = () => {
             </div>
 
             <div className="flex flex-col gap-4 text-center">
-               <div className="flex items-center justify-center gap-2 text-zinc-600">
+               <div className="flex items-center justify-center gap-2 text-[#a1b2c3]">
                   <Lock size={12} /> <span className="text-[10px] font-bold uppercase tracking-widest">End-To-End Encrypted Secure Checkout</span>
                </div>
-               <p className="text-[10px] text-zinc-700 font-bold uppercase tracking-tight px-8">
-                By placing an order, you agree to our Metallurgical Terms of Supply and Industrial Refund Policy.
+               <p className="text-[10px] text-zinc-600 font-bold uppercase tracking-tight px-8">
+                By placing an order, you agree to our Furniture Terms of Supply and Refund Policy.
                </p>
             </div>
           </aside>

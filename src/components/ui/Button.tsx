@@ -12,24 +12,24 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'primary', size = 'md', children, ...props }, ref) => {
     const variants = {
-      primary: 'bg-zinc-800 text-white hover:bg-zinc-700 active:bg-zinc-900 border border-zinc-700 shadow-md',
-      outline: 'bg-transparent border border-zinc-700 text-zinc-100 hover:bg-zinc-800 hover:border-zinc-500',
-      ghost: 'bg-transparent text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/50',
-      secondary: 'bg-zinc-200 text-zinc-900 hover:bg-zinc-300 active:bg-zinc-100',
+      primary: 'bg-[#3a4a5a] text-white clay-btn hover:bg-[#435567] border-none shadow-md',
+      outline: 'bg-transparent border border-[#3a4a5a] text-zinc-100 hover:bg-[#3a4a5a]/20',
+      ghost: 'bg-transparent text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/30',
+      secondary: 'bg-[#0f0f10] text-zinc-300 clay-btn border-none',
     };
 
     const sizes = {
-      sm: 'px-3 py-1.5 text-xs',
-      md: 'px-5 py-2.5 text-sm lg:text-base font-medium',
-      lg: 'px-8 py-3.5 text-lg font-bold',
-      icon: 'p-2',
+      sm: 'px-4 py-2 text-xs',
+      md: 'px-6 py-3 text-sm lg:text-base font-medium',
+      lg: 'px-10 py-4 text-lg font-bold',
+      icon: 'p-3',
     };
 
     return (
       <button
         ref={ref}
         className={cn(
-          'inline-flex items-center justify-center rounded-sm transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed',
+          'inline-flex items-center justify-center rounded-full transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed',
           variants[variant],
           sizes[size],
           className

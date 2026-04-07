@@ -11,7 +11,7 @@ export const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-zinc-950 border-t border-zinc-900 pt-20 pb-10 overflow-hidden">
+    <footer className="border-t border-[#18181a] pt-20 pb-10 overflow-hidden">
       <Container className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
         {/* Brand Column */}
         <div className="flex flex-col gap-6">
@@ -21,18 +21,18 @@ export const Footer = () => {
               alt="Raut Steel Logo" 
               className="h-10 w-auto brightness-200 group-hover:scale-105 transition-transform duration-500" 
             />
-            <span className="text-xl font-black uppercase tracking-tight text-white">
+            <span className="text-xl font-black uppercase tracking-tight text-white drop-shadow-md">
               Raut<span className="text-zinc-500">Steel</span>
             </span>
           </Link>
-          <p className="text-zinc-500 text-sm leading-relaxed max-w-xs">
+          <p className="text-zinc-400 text-sm leading-relaxed max-w-xs">
             Redefining durability in home and office spaces. Premium steel furniture designed for style, security, and generations of use.
           </p>
           <div className="flex gap-4">
-            <a href="#" className="p-2 bg-zinc-900 rounded-sm text-zinc-400 hover:text-white hover:bg-zinc-800 transition-all duration-300"><Globe size={18} /></a>
-            <a href="#" className="p-2 bg-zinc-900 rounded-sm text-zinc-400 hover:text-white hover:bg-zinc-800 transition-all duration-300"><Share2 size={18} /></a>
-            <a href="#" className="p-2 bg-zinc-900 rounded-sm text-zinc-400 hover:text-white hover:bg-zinc-800 transition-all duration-300"><ExternalLink size={18} /></a>
-            <a href="#" className="p-2 bg-zinc-900 rounded-sm text-zinc-400 hover:text-white hover:bg-zinc-800 transition-all duration-300"><Shield size={18} /></a>
+            <a href="#" className="p-3 clay-surface rounded-full text-[#a1b2c3] hover:text-white hover:-translate-y-1 transition-all duration-300"><Globe size={18} /></a>
+            <a href="#" className="p-3 clay-surface rounded-full text-[#a1b2c3] hover:text-white hover:-translate-y-1 transition-all duration-300"><Share2 size={18} /></a>
+            <a href="#" className="p-3 clay-surface rounded-full text-[#a1b2c3] hover:text-white hover:-translate-y-1 transition-all duration-300"><ExternalLink size={18} /></a>
+            <a href="#" className="p-3 clay-surface rounded-full text-[#a1b2c3] hover:text-white hover:-translate-y-1 transition-all duration-300"><Shield size={18} /></a>
           </div>
         </div>
 
