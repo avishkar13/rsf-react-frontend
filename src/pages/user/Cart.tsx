@@ -1,186 +1,113 @@
-import { useRef } from 'react';
+import { ShoppingBag, ArrowRight, Home } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { useGSAP } from '@gsap/react';
-import { gsap } from '../../lib/gsap';
-import { Container } from '../../components/layout/Container';
-import { SectionTitle } from '../../components/ui/SectionTitle';
 import { useCartStore } from '../../store/useCartStore';
-import { 
-  Trash2, 
-  Plus, 
-  Minus, 
-  ArrowRight, 
-  ShoppingBag, 
-  ShieldCheck, 
-  Truck,
-  ChevronLeft
-} from 'lucide-react';
+import { CartItem } from '../../components/cart/CartItem';
 import { Button } from '../../components/ui/Button';
+import { gsap } from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { useRef } from 'react';
 
-/**
- * Modern shopping cart UI with real-time updates and GSAP animations.
- */
 const Cart = () => {
-  const { items, updateQuantity, removeItem, getTotalPrice, getItemCount } = useCartStore();
-  const container = useRef<HTMLDivElement>(null);
+  const { items, getTotalPrice } = useCartStore();
+  const totalPrice = getTotalPrice();
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    gsap.fromTo('.cart-item', {
-      opacity: 0,
-      y: 20,
-    }, {
-      opacity: 1,
-      y: 0,
-      duration: 0.8,
-      stagger: 0.1,
-      ease: 'power2.out',
-      clearProps: 'all',
-    });
-  }, { dependencies: [items.length], scope: container });
+    if (items.length > 0) {
+      gsap.from('.cart-stagger', {
+        y: 30,
+        opacity: 0,
+        stagger: 0.1,
+        duration: 0.8,
+        ease: 'power3.out'
+      });
+    }
+  }, { scope: containerRef, dependencies: [items.length] });
 
-  const totalPrice = getTotalPrice();
-  const itemCount = getItemCount();
+  if (items.length === 0) {
+    return (
+      <div className="min-h-[70vh] flex flex-col items-center justify-center p-8 text-center space-y-8">
+        <div className="w-32 h-32 rounded-full clay-surface flex items-center justify-center text-zinc-300 shadow-2xl relative">
+          <ShoppingBag size={48} />
+          <div className="absolute inset-0 bg-blue-500/10 rounded-full blur-2xl animate-pulse" />
+        </div>
+        <div className="space-y-2">
+          <h2 className="text-3xl font-black uppercase tracking-tight text-zinc-300">Your cart is empty</h2>
+          <p className="text-zinc-500 font-bold uppercase tracking-widest text-sm">No items found in your current session.</p>
+        </div>
+        <Link to="/products">
+          <Button className="clay-btn px-10 py-5 text-sm font-black uppercase tracking-[0.2em] group">
+            Start Shopping <ArrowRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
+          </Button>
+        </Link>
+      </div>
+    );
+  }
 
   return (
-    <div className="py-24 min-h-screen" ref={container}>
-      <Container>
-        <SectionTitle
-          title="Shopping"
-          highlight="Cart"
-          subtitle="Review your selected furniture before proceeding to secure checkout."
-          align="left"
-        />
-
-        {items.length > 0 ? (
-          <div className="mt-16 grid lg:grid-cols-[1fr_400px] gap-12 items-start">
-            {/* Cart Items List */}
-            <div className="space-y-6">
-              {items.map((item) => (
-                <div 
-                  key={item.id} 
-                  className="cart-item group relative clay-surface rounded-3xl p-6 flex flex-col md:flex-row items-center gap-8 transition-all hover:-translate-y-1"
-                >
-                  <div className="w-24 h-24 clay-pressed rounded-2xl overflow-hidden shrink-0">
-                    <img 
-                      src={item.image} 
-                      alt={item.name} 
-                      className="w-full h-full object-cover group-hover:scale-110 transition-all duration-700" 
-                    />
-                  </div>
-
-                  <div className="flex-grow text-center md:text-left">
-                    <span className="text-zinc-600 font-bold uppercase tracking-widest text-[10px] mb-1 block">
-                      {item.category}
-                    </span>
-                    <h3 className="text-white font-black uppercase tracking-tight text-xl mb-2">
-                       {item.name}
-                    </h3>
-                    <div className="flex items-center justify-center md:justify-start gap-4">
-                       <span className="text-zinc-500 text-sm font-medium">₹{item.price.toLocaleString()}</span>
-                       <span className="text-[#a1b2c3] text-xs font-bold uppercase tracking-widest">{item.specs[0]?.value || 'Standard'}</span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center clay-surface rounded-full overflow-hidden p-1 scale-90">
-                    <button 
-                      onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                      className="p-3 hover:bg-[#18181a] rounded-full text-[#a1b2c3] transition-colors"
-                    >
-                      <Minus size={16} />
-                    </button>
-                    <div className="w-10 text-center text-white font-black text-sm">{item.quantity}</div>
-                    <button 
-                      onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                      className="p-3 hover:bg-[#18181a] rounded-full text-[#a1b2c3] transition-colors"
-                    >
-                      <Plus size={16} />
-                    </button>
-                  </div>
-
-                  <div className="text-xl font-black text-white shrink-0 min-w-[120px] text-center md:text-right">
-                    ₹{(item.price * item.quantity).toLocaleString()}
-                  </div>
-
-                  <button 
-                    onClick={() => removeItem(item.id)}
-                    className="absolute top-4 right-4 md:static p-2 text-zinc-700 hover:text-red-500 transition-colors"
-                    aria-label="Remove item"
-                  >
-                    <Trash2 size={18} />
-                  </button>
-                </div>
-              ))}
-
-              <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
-                <Link to="/products" className="text-zinc-500 hover:text-white transition-colors text-xs font-black uppercase tracking-widest flex items-center gap-2">
-                   <ChevronLeft size={16} /> Continue Shopping
-                </Link>
-                <div className="flex items-center gap-8 text-zinc-600">
-                    <div className="flex items-center gap-2"><ShieldCheck size={14} /> <span className="text-[10px] font-bold uppercase tracking-widest">Certified Origin</span></div>
-                    <div className="flex items-center gap-2"><Truck size={14} /> <span className="text-[10px] font-bold uppercase tracking-widest">Fast Logistics</span></div>
-                </div>
-              </div>
-            </div>
-
-            {/* Summary Panel */}
-            <aside className="sticky top-32 space-y-8">
-              <div className="clay-surface p-8 rounded-3xl shadow-2xl">
-                <h4 className="text-white font-black uppercase tracking-widest text-xs mb-8">Order Summary</h4>
-                <div className="space-y-6 pb-8 border-b border-zinc-800">
-                  <div className="flex justify-between items-center">
-                    <span className="text-zinc-500 text-sm font-medium tracking-tight">Subtotal ({itemCount} items)</span>
-                    <span className="text-white font-bold tracking-tight">₹{totalPrice.toLocaleString()}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-zinc-500 text-sm font-medium tracking-tight">Estimated Shipping</span>
-                    <span className="text-zinc-500 font-bold tracking-tight italic">TBD</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-zinc-500 text-sm font-medium tracking-tight">Tax (GST 18%)</span>
-                    <span className="text-zinc-500 font-bold tracking-tight">₹{(totalPrice * 0.18).toLocaleString()}</span>
-                  </div>
-                </div>
-
-                <div className="pt-8 mb-10 flex justify-between items-center">
-                  <span className="text-2xl font-black uppercase tracking-widest text-zinc-600">Total</span>
-                  <div className="flex flex-col items-end">
-                    <span className="text-3xl font-black text-white">₹{(totalPrice * 1.18).toLocaleString()}</span>
-                    <span className="text-[10px] text-zinc-600 font-bold uppercase tracking-widest">Incl. GST</span>
-                  </div>
-                </div>
-
-                <Link to="/checkout">
-                  <Button size="lg" className="w-full py-5 text-lg uppercase tracking-tight font-black flex gap-4 group">
-                    Secure Checkout <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
-                  </Button>
-                </Link>
-              </div>
-
-              <div className="clay-pressed p-6 rounded-3xl">
-                <p className="text-zinc-600 text-[10px] font-black uppercase tracking-[0.2em] mb-3">Bulk Pricing Notice</p>
-                <p className="text-zinc-600 text-xs font-medium leading-relaxed italic">
-                  For orders exceeding 10 items, please contact our wholesale department for custom quotes.
-                </p>
-              </div>
-            </aside>
+    <div ref={containerRef} className="max-w-4xl mx-auto px-4 sm:px-8">
+      <div className="flex flex-col lg:flex-row gap-12">
+        {/* Left: Cart Items List */}
+        <div className="flex-1 space-y-8">
+          <div className="cart-stagger flex items-center gap-4 mb-2">
+            <h1 className="text-4xl font-black uppercase tracking-tighter text-zinc-300">Shopping Cart</h1>
+            <span className="px-4 py-1.5 rounded-full clay-pressed text-[10px] font-black text-blue-600 border border-white/50">
+              {items.length} ITEMS
+            </span>
           </div>
-        ) : (
-          <div className="mt-24 min-h-[500px] flex flex-col items-center justify-center clay-pressed rounded-3xl p-12 text-center">
-            <div className="w-20 h-20 clay-surface rounded-full flex items-center justify-center mb-8 rotate-12">
-               <ShoppingBag className="text-[#a1b2c3] w-10 h-10 -rotate-12" />
+          
+          <div className="space-y-4">
+            {items.map((item) => (
+              <div key={item.id} className="cart-stagger">
+                <CartItem item={item} />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Right: Order Summary */}
+        <div className="lg:w-96 cart-stagger">
+          <div className="clay-surface p-8 sticky top-32 space-y-8 border-none bg-gradient-to-br from-[#f8fafc] to-[#e2e8f0] shadow-2xl">
+            <h2 className="text-xl font-black uppercase tracking-widest text-zinc-600 border-b border-zinc-200 pb-4">
+              Order Summary
+            </h2>
+            
+            <div className="space-y-5">
+              <div className="flex justify-between text-sm font-bold text-zinc-500 uppercase tracking-widest">
+                <span>Subtotal</span>
+                <span>₹{totalPrice.toLocaleString()}</span>
+              </div>
+              <div className="flex justify-between text-sm font-bold text-zinc-500 uppercase tracking-widest">
+                <span>Shipping</span>
+                <span className="text-green-600">FREE</span>
+              </div>
+              <div className="flex justify-between text-sm font-bold text-zinc-500 uppercase tracking-widest">
+                <span>Industrial Tax (18%)</span>
+                <span>₹{(totalPrice * 0.18).toLocaleString()}</span>
+              </div>
+              
+              <hr className="border-zinc-200" />
+              
+              <div className="flex justify-between items-end">
+                <span className="text-xs font-black text-zinc-400 uppercase tracking-[0.2em]">Total Amount</span>
+                <span className="text-3xl font-black text-zinc-900 leading-none">
+                  ₹{(totalPrice * 1.18).toLocaleString()}
+                </span>
+              </div>
             </div>
-            <h3 className="text-4xl font-black uppercase tracking-tighter text-white mb-6">Your Cart Is Empty</h3>
-            <p className="text-zinc-500 max-w-sm font-medium tracking-tight text-lg mb-10 leading-relaxed">
-               It looks like you haven't added any products to your home inventory yet.
-            </p>
-            <Link to="/products">
-              <Button size="lg" className="px-12 uppercase tracking-tighter font-black">
-                Browse Products
-              </Button>
+
+            <Link to="/checkout" className="block">
+              <button className="w-full py-5 clay-btn bg-blue-600 text-white font-black uppercase tracking-[0.2em] text-sm hover:translate-y-[-4px] active:translate-y-[2px] transition-all shadow-xl border border-blue-500/20 group">
+                Proceed to Secure Checkout <ArrowRight size={18} className="inline ml-2 group-hover:translate-x-1 transition-transform" />
+              </button>
             </Link>
+            
+            <div className="pt-4 flex items-center justify-center gap-2 text-[9px] font-black uppercase tracking-[0.2em] text-zinc-400">
+              <Home size={12} /> Encrypted Industrial Transaction
+            </div>
           </div>
-        )}
-      </Container>
+        </div>
+      </div>
     </div>
   );
 };

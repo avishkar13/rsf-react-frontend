@@ -53,14 +53,14 @@ export const HeroSection = () => {
   }, { scope: container });
 
   return (
-    <section ref={container} className="relative min-h-[90vh] flex items-center overflow-hidden pt-32 pb-20 ">
+    <section ref={container} className="relative min-h-[90vh] flex items-center overflow-hidden">
       
       <Container className="grid lg:grid-cols-2 gap-16 items-center justify-center relative z-10 ">
         <div ref={textRef} className="flex flex-col gap-8">
           <span className="text-zinc-500 font-bold uppercase tracking-[0.3em] text-[10px]">
              Premium Craftsmanship — Est. 1985
           </span>
-          <h1 className="text-6xl md:text-8xl font-black uppercase tracking-tighter text-white leading-none drop-shadow-xl">
+          <h1 className="text-6xl md:text-8xl font-black uppercase tracking-tighter text-zinc-100 leading-none drop-shadow-xl">
             Modern Living. <br /><span className="text-zinc-600">Forged</span> In Steel.
           </h1>
           <p className="text-zinc-400 text-lg md:text-xl font-medium max-w-xl leading-relaxed">
@@ -77,11 +77,11 @@ export const HeroSection = () => {
           
           <div className="flex gap-12 mt-10 pt-10 border-t border-zinc-800/50">
             <div>
-              <p className="text-4xl font-black text-white uppercase tracking-tighter drop-shadow-md">10K+</p>
+              <p className="text-4xl font-black text-zinc-100 uppercase tracking-tighter drop-shadow-md">10K+</p>
               <p className="text-zinc-600 text-xs font-bold uppercase tracking-widest mt-1">Homes Transformed</p>
             </div>
             <div>
-              <p className="text-4xl font-black text-white uppercase tracking-tighter drop-shadow-md">15 Yr</p>
+              <p className="text-4xl font-black text-zinc-100 uppercase tracking-tighter drop-shadow-md">15 Yr</p>
               <p className="text-zinc-600 text-xs font-bold uppercase tracking-widest mt-1">Anti-Rust Warranty</p>
             </div>
           </div>

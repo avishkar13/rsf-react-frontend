@@ -44,7 +44,7 @@ const OrderSuccess = () => {
   const orderNumber = 837291054; // Mock stable order number for pure render
 
   return (
-    <div className="py-24 min-h-screen flex items-center justify-center" ref={container}>
+    <div className="min-h-screen flex items-center justify-center" ref={container}>
       <Container className="max-w-3xl text-center">
         <div ref={iconRef} className="w-24 h-24 clay-surface rounded-full flex items-center justify-center mx-auto mb-10 shadow-xl">
            <CheckCircle2 className="text-[#a1b2c3] w-12 h-12" />

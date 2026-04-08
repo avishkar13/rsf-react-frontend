@@ -8,6 +8,10 @@ import Contact from '../pages/user/Contact';
 import Cart from '../pages/user/Cart';
 import Checkout from '../pages/user/Checkout';
 import OrderSuccess from '../pages/user/OrderSuccess';
+import MyOrders from '../pages/user/MyOrders';
+import Profile from '../pages/user/Profile';
+import Login from '../pages/auth/Login';
+import Signup from '../pages/auth/Signup';
 import NotFound from '../pages/user/NotFound';
 
 /**
@@ -23,6 +27,10 @@ export const AppRouter = () => {
         <Route path="about" element={<About />} />
         <Route path="contact" element={<Contact />} />
         <Route path="cart" element={<Cart />} />
+        <Route path="my-orders" element={<MyOrders />} />
+        <Route path="profile" element={<Profile />} />
+        <Route path="login" element={<Login />} />
+        <Route path="signup" element={<Signup />} />
         <Route path="checkout" element={<Checkout />} />
         <Route path="order-success" element={<OrderSuccess />} />
         <Route path="*" element={<NotFound />} />

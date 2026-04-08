@@ -56,7 +56,7 @@ const Checkout = () => {
   }
 
   return (
-    <div className="py-24 min-h-screen">
+    <div className="min-h-screen">
       <Container>
         <Link 
           to="/cart" 

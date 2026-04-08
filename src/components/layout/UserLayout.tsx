@@ -9,7 +9,7 @@ export const UserLayout = () => {
   return (
     <div className="min-h-screen text-zinc-100 flex flex-col">
       <Navbar />
-      <main className="flex-grow pt-8">
+      <main className="flex-grow my-48">
         <Outlet />
       </main>
       <Footer />

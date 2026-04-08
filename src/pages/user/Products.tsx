@@ -39,7 +39,7 @@ const Products = () => {
   }, { dependencies: [selectedCategory, searchQuery], scope: container });
 
   return (
-    <div className="py-16 md:py-24 min-h-screen">
+    <div className="min-h-screen" ref={container}>
       <Container>
         <SectionTitle
           title="Premium"

@@ -59,7 +59,7 @@ export const CategoriesSection = () => {
   }, { scope: container });
 
   return (
-    <section ref={container} className="py-24">
+    <section ref={container}>
       <Container>
         <SectionTitle 
           title="Curated" 
@@ -91,10 +91,10 @@ export const CategoriesSection = () => {
               </CardContent>
               <CardFooter className="px-6 pb-6">
                 <Button variant="ghost" className="p-0 hover:bg-transparent group/btn">
-                  <span className="text-xs font-black uppercase tracking-widest text-zinc-400 group-hover/btn:text-white transition-colors">
+                  <span className="text-xs font-black uppercase tracking-widest text-zinc-100 group-hover/btn:text-zinc-600 transition-colors">
                     Explore More
                   </span>
-                  <MoveRight className="w-4 h-4 ml-2 text-zinc-500 group-hover/btn:text-white group-hover/btn:translate-x-2 transition-all" />
+                  <MoveRight className="w-4 h-4 ml-2 text-zinc-500 group-hover/btn:text-zinc-800 group-hover/btn:translate-x-2 transition-all" />
                 </Button>
               </CardFooter>
             </Card>

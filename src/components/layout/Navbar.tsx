@@ -6,12 +6,16 @@ import { useUIStore } from '../../store/useUIStore';
 import { Button } from '../ui/Button';
 import { useGSAP } from '@gsap/react';
 import { gsap } from '../../lib/gsap';
+import { useAuthStore } from '../../store/useAuthStore';
+import { useCartStore } from '../../store/useCartStore';
 
 const navLinks = [
   { name: 'Home', path: '/' },
   { name: 'Products', path: '/products' },
+  { name: 'My Orders', path: '/my-orders' },
   { name: 'About', path: '/about' },
   { name: 'Contact', path: '/contact' },
+  { name: 'Profile', path: '/profile'}
 ];
 
 /**
@@ -19,11 +23,15 @@ const navLinks = [
  */
 export const Navbar = () => {
   const { isMobileMenuOpen, toggleMobileMenu, setMobileMenuOpen } = useUIStore();
+  const { isAuthenticated, user } = useAuthStore();
+  const { getItemCount } = useCartStore();
   const location = useLocation();
   const navbarRef = useRef<HTMLElement>(null);
   const pillRef = useRef<HTMLDivElement>(null);
   const linksRef = useRef<(HTMLAnchorElement | null)[]>([]);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  
+  const cartItemCount = getItemCount();
 
   // Helper to find active index correctly
   const getActiveIndex = () => {
@@ -156,14 +164,36 @@ export const Navbar = () => {
 
           {/* Action Icons & CTA */}
           <div className="flex items-center gap-3">
-            <Button variant="ghost" size="icon" className="relative group hover:bg-black/5 rounded-full transition-colors hidden sm:flex w-10 h-10">
-              <ShoppingCart className="w-5 h-5 text-zinc-600 group-hover:text-zinc-950 transition-colors" />
-              <span className="absolute -top-1 -right-1 bg-blue-600 text-white text-[9px] font-black w-4.5 h-4.5 flex items-center justify-center rounded-full border-2 border-[#ece8e8] shadow-md">0</span>
-            </Button>
-            
-            <Button className="clay-btn hidden sm:flex px-8 py-3 text-xs font-black uppercase tracking-widest bg-blue-600 text-white hover:bg-blue-700 transition-all rounded-full shadow-lg border border-blue-500/20 active:scale-95">
-              Inquiry
-            </Button>
+            <Link to="/cart">
+              <Button variant="ghost" size="icon" className="relative group hover:bg-black/5 rounded-full transition-colors hidden sm:flex w-10 h-10">
+                <ShoppingCart className="w-5 h-5 text-zinc-600 group-hover:text-zinc-950 transition-colors" />
+                {cartItemCount > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-blue-600 text-white text-[9px] font-black w-4.5 h-4.5 flex items-center justify-center rounded-full border-2 border-[#ece8e8] shadow-md">
+                    {cartItemCount}
+                  </span>
+                )}
+              </Button>
+            </Link>
+
+            {isAuthenticated ? (
+              <Link to="/profile" className="hidden sm:block">
+                <div className="w-10 h-10 rounded-full clay-surface p-1 border border-white/60 hover:scale-105 transition-transform active:scale-95 shadow-sm">
+                  <div className="w-full h-full rounded-full overflow-hidden">
+                    <img 
+                      src={`https://api.dicebear.com/7.x/initials/svg?seed=${user?.name}`} 
+                      alt="User" 
+                      className="w-full h-full object-cover" 
+                    />
+                  </div>
+                </div>
+              </Link>
+            ) : (
+              <Link to="/login" className="hidden sm:block">
+                <Button className="clay-btn px-6 py-2 text-[10px] font-black tracking-widest uppercase bg-white/50 border border-white/80">
+                  Login
+                </Button>
+              </Link>
+            )}
 
             {/* Mobile Menu Toggle */}
             <button
@@ -202,9 +232,19 @@ export const Navbar = () => {
           </Link>
         ))}
         <hr className="w-full border-zinc-300/50" />
-        <Button className="clay-btn w-full py-5 text-sm font-black uppercase tracking-widest bg-blue-600 text-white rounded-2xl shadow-xl active:scale-95 transition-transform border border-blue-500/30">
-           Inquiry Now
-        </Button>
+        {isAuthenticated ? (
+          <Link to="/profile" className="w-full" onClick={() => setMobileMenuOpen(false)}>
+            <Button className="clay-btn w-full py-5 text-sm font-black uppercase tracking-widest bg-blue-600 text-white rounded-2xl shadow-xl active:scale-95 transition-transform border border-blue-500/30">
+               My Profile
+            </Button>
+          </Link>
+        ) : (
+          <Link to="/login" className="w-full" onClick={() => setMobileMenuOpen(false)}>
+            <Button className="clay-btn w-full py-5 text-sm font-black uppercase tracking-widest bg-blue-600 text-white rounded-2xl shadow-xl active:scale-95 transition-transform border border-blue-500/30">
+               Login Session
+            </Button>
+          </Link>
+        )}
       </div>
     </header>
   );

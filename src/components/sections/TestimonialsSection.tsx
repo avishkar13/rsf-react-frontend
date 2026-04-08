@@ -69,7 +69,7 @@ export const TestimonialsSection = () => {
                   "{test.text}"
                 </p>
                 <div>
-                  <h4 className="text-white font-black uppercase tracking-widest text-sm">
+                  <h4 className="text-zinc-800 font-black uppercase tracking-widest text-sm">
                     {test.name}
                   </h4>
                   <p className="text-[#a1b2c3] font-bold uppercase tracking-widest text-[10px] mt-1">

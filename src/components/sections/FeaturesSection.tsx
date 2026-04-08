@@ -70,7 +70,7 @@ export const FeaturesSection = () => {
                 <div className="w-16 h-16 clay-surface rounded-2xl flex items-center justify-center group-hover:-translate-y-2 transition-transform duration-500">
                   {feature.icon}
                 </div>
-                <h3 className="text-lg font-black uppercase tracking-tight text-white">{feature.title}</h3>
+                <h3 className="text-lg font-black uppercase tracking-tight text-zinc-100">{feature.title}</h3>
                 <p className="text-zinc-400 text-sm leading-relaxed">{feature.description}</p>
               </div>
             ))}

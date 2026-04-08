@@ -29,7 +29,7 @@ const About = () => {
   }, { scope: container });
 
   return (
-    <div className="py-24 min-h-screen" ref={container}>
+    <div className="min-h-screen" ref={container}>
       <Container>
         <SectionTitle
           title="Master"

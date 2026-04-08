@@ -32,7 +32,7 @@ export const FeaturedProductsSection = () => {
   }, { scope: container });
 
   return (
-    <section ref={container} className="py-24 overflow-hidden">
+    <section ref={container} className="relative overflow-hidden">
       <Container>
         <SectionTitle
           title="Featured"

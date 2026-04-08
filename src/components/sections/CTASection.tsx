@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap } from '../../lib/gsap';
-// import { Container } from '../layout/Container';
 import { Button } from '../ui/Button';
 import { MoveRight } from 'lucide-react';
 
@@ -29,7 +28,7 @@ export const CTASection = () => {
   }, { scope: container });
 
   return (
-    <section ref={container} className="py-24 px-6 md:px-12 overflow-hidden">
+    <section ref={container} className="px-6 md:px-12 overflow-hidden">
       <div className="cta-content max-w-7xl mx-auto clay-surface rounded-3xl p-12 md:p-20 relative overflow-hidden group shadow-2xl">
         {/* Background texture/overlay */}
         <div className="absolute inset-0 bg-zinc-950 opacity-20 group-hover:opacity-10 transition-opacity duration-700" />

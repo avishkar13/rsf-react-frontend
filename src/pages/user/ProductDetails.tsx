@@ -76,7 +76,7 @@ const ProductDetails = () => {
   if (!product) return null;
 
   return (
-    <div key={id} className="py-24 min-h-screen" ref={container}>
+    <div key={id} className="min-h-screen" ref={container}>
       <Container>
         {/* Breadcrumbs */}
         <Link 
